@@ -80,6 +80,7 @@
   <div class="row c" id="apres" hidden>
    <button class="btn big" id="bSwap">🔄 Inverser les rôles</button>
    <button class="btn b big" id="bBil">📊 Voir le bilan</button>
+   <button class="btn g big" id="bQr2" hidden>📲 QR code pour le prof</button>
   </div>
  </div>
 </section>
@@ -94,12 +95,13 @@
    <div class="wrap"><table><thead><tr><th>Coureur</th><th>Série</th><th class="n">Durée</th><th class="n">Tours</th><th class="n">Distance</th><th class="n">V moy</th><th class="n">Écart</th><th>Projet</th></tr></thead><tbody id="bilTb"></tbody></table></div>
   </div>
   <div class="row">
+   <button class="btn g" id="bQr">📲 QR code pour le prof</button>
    <button class="btn" id="bExp">📤 Fichier pour le prof (.xlsx)</button>
    <button class="btn r sm" id="bNew">🆕 Nouvelle séance</button>
   </div>
   <div class="msg" id="msgB"></div>
  </div>
- <p class="mut" style="text-align:center">Tout reste sur ce téléphone. Donne le fichier .xlsx à ton professeur : il l'importe dans Mes Apps EPS.</p>
+ <p class="mut" style="text-align:center">Tout reste sur ce téléphone. Montre le QR code à ton professeur (il le scanne avec GroupRun Prof) ou donne-lui le fichier .xlsx.</p>
 </section>
 </main>
 
@@ -108,10 +110,16 @@
  <button data-t="tRun">🏃 Course</button>
  <button data-t="tBil">📊 Bilan</button>
 </nav>
+<div class="ov" id="dQr" hidden><div class="qrc" role="dialog" aria-label="QR code pour le professeur">
+ <button class="xb" id="qrX" aria-label="Fermer">✕</button><h3>📲 Montre ce QR code à ton professeur</h3>
+ <canvas id="qrCv"></canvas><div class="qn" id="qrNm"></div>
+ <div class="row c" id="qrNav" hidden><button class="btn r sm" id="qrP">◀</button><b id="qrPg"></b><button class="btn r sm" id="qrN">▶</button></div>
+ <div class="mut">Monte la luminosité de l'écran si le scan ne marche pas.</div></div></div>
 <div id="toast" role="status"></div>
 <script src="version.js"></script>
 <script src="eps-core.js"></script>
 <script src="eleve-core.js"></script>
+<script src="lib/qrcode-generator-1.4.4.js"></script>
 <script src="js/course.js"></script>
 <script src="js/eleve.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

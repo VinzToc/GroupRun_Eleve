@@ -61,7 +61,7 @@ function up(t){t=t||RP.now();const r=R();if(!r||!X)return;const P=Pc(),s=RP.cur(
  else if(r.st==='pause')txt='⏸ Pause · touche pour reprendre';
  a.className='annonce '+(r.st==='run'||r.st==='stop'||s.fin?d.code||'':'');a.textContent=txt;
  if(r.st==='run'&&d.code&&d.code!==annCode&&annCode)RP.bip(d.code==='ok'?1200:700,1,.08);annCode=r.st==='run'?d.code:'';
- const fini=r.st==='stop';$('apres').hidden=!fini;$('bSwap').hidden=!(fini&&!(S.runs[0]&&S.runs[1]&&S.runs.every(x=>x.st==='stop')));
+ const fini=r.st==='stop';$('apres').hidden=!fini;$('bQr2').hidden=!(fini&&S.runs.every(x=>x&&x.st==='stop'));$('bSwap').hidden=!(fini&&!(S.runs[0]&&S.runs[1]&&S.runs.every(x=>x.st==='stop')));
  $('bSwap').textContent=S.runs[1-S.role]?'🔄 Revenir à '+(S.C[1-S.role].prenom||'l\'autre coureur'):'🔄 Inverser les rôles : '+(S.C[1-S.role].prenom||'')+' court'}
 $('bSwap').onclick=()=>{S.role=1-S.role;if(!S.runs[S.role])S.runs[S.role]=mk(S.role);save();build();scrollTo(0,0);toast('🔄 '+nomC(S.C[S.role])+' court, '+nomC(S.C[1-S.role])+' observe')};
 $('bBil').onclick=()=>RP.aller('tBil');
@@ -76,7 +76,7 @@ setInterval(()=>{const r=R();if(!r)return;const t=RP.now(),ev=RP.tick(r,Pc(),t,{
 
 /* ───────── bilan ───────── */
 function drawBil(){const P=Pc(),rows=[];S.runs.forEach((r,i)=>r&&r.S.forEach((s,k)=>{if(s.fin)rows.push({r,s,k,i,b:RP.bilan(Object.assign({},r,{st:'stop'}),s,P)})}));
- $('bilVide').hidden=!!rows.length;$('bilOn').hidden=!rows.length;$('bExp').disabled=!rows.length;
+ $('bilVide').hidden=!!rows.length;$('bilOn').hidden=!rows.length;$('bExp').disabled=$('bQr').disabled=!rows.length;
  $('bilStats').innerHTML=S.runs.map((r,i)=>{if(!r)return'';const L=rows.filter(x=>x.i===i);if(!L.length)return'';const v=L.reduce((a,x)=>a+x.b.v,0)/L.length,d=L.reduce((a,x)=>a+x.b.d,0);
   return`<div style="--gc:${COUL[i]}"><b>${esc(nomC(S.C[i]))}</b><span>${mTxt(d)} au total · V moy ${nf(v)} km/h</span><span>${L.map(x=>`<span class="v ${x.b.code}" style="display:inline-block;margin:3px 3px 0 0">${esc(x.b.txt)}</span>`).join('')}</span></div>`}).join('');
  $('bilTb').innerHTML=rows.map(({r,s,k,i,b})=>`<tr><td><span class="dot" style="background:${COUL[i]}"></span> <b>${esc(nomC(S.C[i]))}</b></td><td>${P.series>1?(k+1)+'/'+P.series:'—'}</td><td class="n">${fmt(s.t)}</td><td class="n">${s.laps}${s.plots?' +'+s.plots+'p':''}</td>
@@ -86,6 +86,17 @@ $('bExp').onclick=async()=>{try{for(let i=0;i<2;i++)if(S.runs[i]&&S.runs[i].S.so
   if(!ids.length)throw new Error('Indique le nom et le prénom des coureurs (onglet Binôme).');
   const nm=S.C.map(c=>(c.nom||'').replace(/[^\w-]+/g,'_')).filter(Boolean).join('_');
   EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP],sansEleves:true}),`GroupRun_${nm}_${S.date||RP.today()}.xlsx`);toast('📤 Fichier prêt à donner au prof')}catch(e){toast('❌ '+(e.message||e),1)}};
+/* QR code : toutes les séries terminées du binôme (un QR par coureur si c'est trop long) */
+function paquets(){const P=Pc(),C=[];S.runs.forEach((r,i)=>{if(!r)return;const L=[];r.S.forEach((s,k)=>{if(s.fin)L.push([k,Math.round(s.t/100)/10,s.laps,s.plots])});
+  const c=S.C[i];if(L.length&&c.nom&&c.prenom)C.push([c.nom,c.prenom,c.classe||'',nomC(S.C[1-i]),c.duree||0,c.vitesse||0,L])});
+ if(!C.length)return[];const b={d:S.date||RP.today(),h:S.heure||RP.heure(),s:P.nom,p:P.piste,pl:P.plot,tol:P.tol,n:P.series},full=RP.qrEncode(Object.assign({},b,{c:C}));
+ return full.length<=1100?[{t:full,n:C.map(c=>c[1]+' '+c[0].toUpperCase()).join(' & ')}]:C.map(c=>({t:RP.qrEncode(Object.assign({},b,{c:[c]})),n:c[1]+' '+c[0].toUpperCase()}))}
+let QP=[],qi=0;
+function montreQr(){const p=QP[qi];RP.drawQR($('qrCv'),p.t,900);$('qrNm').textContent=p.n;$('qrNav').hidden=QP.length<2;$('qrPg').textContent=(qi+1)+' / '+QP.length}
+function ouvreQr(){QP=paquets();if(!QP.length)return toast('Aucune course terminée (avec nom et prénom) à transmettre.',1);qi=0;montreQr();$('dQr').hidden=false;RP.eveil(true)}
+$('bQr').onclick=$('bQr2').onclick=ouvreQr;
+$('qrX').onclick=()=>{$('dQr').hidden=true;RP.eveil(false)};$('dQr').onclick=e=>{if(e.target.id==='dQr')$('qrX').onclick()};
+$('qrP').onclick=()=>{qi=(qi+QP.length-1)%QP.length;montreQr()};$('qrN').onclick=()=>{qi=(qi+1)%QP.length;montreQr()};
 $('bNew').onclick=()=>{if(!confirm('Commencer une nouvelle séance ? (les résultats déjà enregistrés restent sur le téléphone)'))return;S.runs=[null,null];S.role=0;S.ids=['',''];save();build();drawBil();RP.aller('tBin')};
 
 document.addEventListener('onglet',e=>{if(e.detail==='tBil')drawBil();if(e.detail==='tRun')up()});

@@ -1,5 +1,12 @@
 [
  {
+  "v": "0.3.0",
+  "date": "2026-11-30",
+  "items": [
+   "QR code pour le professeur (onglet Bilan, ou à la fin des deux courses) : il contient les résultats des deux coureurs du binôme."
+  ]
+ },
+ {
   "v": "0.2.0",
   "date": "2026-11-30",
   "items": [
