@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1428">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GroupRun">
+<title>GroupRun</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192-GroupRun.png">
+<link rel="apple-touch-icon" href="icons/icon-maskable-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+ <img src="icons/logo-GroupRun.png" alt="Logo GroupRun">
+ <div class="tt"><h1>Group<span>Run</span></h1><p>Observe ton partenaire, puis échangez les rôles</p></div>
+ <a class="home" href="https://vinztoc.github.io/Applis_EPS_Eleves/" title="Retour au portail Applis EPS Élèves">🏠 Applis</a>
+</header>
+<main>
+
+<!-- ═══════ BINÔME ═══════ -->
+<section id="tBin" class="tab act">
+ <div class="me" id="moi"></div>
+ <div class="card" data-c="0">
+  <h2>🏃 Coureur 1 <span class="sp"></span><span class="chip">court en premier</span></h2>
+  <div class="fg">
+   <label>Nom<input data-f="nom" type="text" autocomplete="family-name"></label>
+   <label>Prénom<input data-f="prenom" type="text" autocomplete="given-name"></label>
+   <label>Classe<input data-f="classe" type="text" autocomplete="off"></label>
+   <label>Objectif vitesse (km/h)<input data-f="vitesse" type="number" step="0.5" min="0" inputmode="decimal" placeholder="—"></label>
+   <label>Objectif durée (min ou mm:ss)<input data-f="duree" type="text" inputmode="decimal" placeholder="—"></label>
+  </div>
+  <div class="hint" data-calc></div>
+ </div>
+ <div class="card" data-c="1">
+  <h2>🏃 Coureur 2 <span class="sp"></span><span class="chip">observe d'abord</span></h2>
+  <div class="fg">
+   <label>Nom<input data-f="nom" type="text" autocomplete="off"></label>
+   <label>Prénom<input data-f="prenom" type="text" autocomplete="off"></label>
+   <label>Classe<input data-f="classe" type="text" autocomplete="off"></label>
+   <label>Objectif vitesse (km/h)<input data-f="vitesse" type="number" step="0.5" min="0" inputmode="decimal" placeholder="—"></label>
+   <label>Objectif durée (min ou mm:ss)<input data-f="duree" type="text" inputmode="decimal" placeholder="—"></label>
+  </div>
+  <div class="hint" data-calc></div>
+ </div>
+ <div class="card">
+  <h2>🏁 La piste et la course</h2>
+  <div class="fg">
+   <label>Distance de la piste (m)<input id="pPiste" type="number" min="10" inputmode="numeric"></label>
+   <label>Écart entre les plots (m)<input id="pPlot" type="number" min="0" inputmode="numeric"></label>
+   <label>Tolérance (± %)<input id="pTol" type="number" min="0" max="50" inputmode="numeric"></label>
+  </div>
+  <div class="lbl" style="margin-top:12px">Format<div class="seg" id="segF"><button data-v="unique">1️⃣ Course unique</button><button data-v="series">🔁 Séries</button></div></div>
+  <div class="fg" id="wSeries" style="margin-top:8px">
+   <label>Nombre de séries<input id="pSeries" type="number" min="2" max="20" inputmode="numeric"></label>
+   <label>Récupération (min ou mm:ss)<input id="pRecup" type="text" inputmode="decimal" placeholder="2:00"></label>
+  </div>
+ </div>
+ <div class="row c" style="margin-bottom:16px"><button class="btn g big" id="bGo">🚦 C'est parti !</button></div>
+</section>
+
+<!-- ═══════ COURSE ═══════ -->
+<section id="tRun" class="tab">
+ <div id="runVide" class="card empty"><b>🚦</b>Remplis d'abord l'onglet <b>Binôme</b>.</div>
+ <div id="runOn" hidden>
+  <div class="roles card" style="padding:10px"><div><small>🏃 Coureur</small><b id="rC"></b></div><div><small>👀 Observateur</small><b id="rO"></b></div></div>
+  <div id="tileBox"></div>
+  <div class="annonce" id="ann">Touche la tuile au départ</div>
+  <div class="coach">
+   <div><small>Tour cible</small><b id="kT">—</b></div>
+   <div><small>Dernier tour</small><b id="kD">—</b></div>
+   <div><small>Il devrait être…</small><b id="kP">—</b></div>
+   <div><small>Distance cible</small><b id="kC">—</b></div>
+  </div>
+  <div class="leg" style="margin-top:12px"><span><i style="background:var(--run1)"></i>Touche : pause / reprise</span><span><i style="background:var(--stp1)"></i>Appui long : arrêt</span><span><i style="background:var(--rdy1)"></i>Récup finie : touche pour repartir</span></div>
+  <div class="row c" id="apres" hidden>
+   <button class="btn big" id="bSwap">🔄 Inverser les rôles</button>
+   <button class="btn b big" id="bBil">📊 Voir le bilan</button>
+  </div>
+ </div>
+</section>
+
+<!-- ═══════ BILAN ═══════ -->
+<section id="tBil" class="tab">
+ <div class="card">
+  <h2>📊 Bilan du binôme</h2>
+  <div id="bilVide" class="empty"><b>📊</b>Aucune course terminée.</div>
+  <div id="bilOn" hidden>
+   <div class="stats" id="bilStats"></div>
+   <div class="wrap"><table><thead><tr><th>Coureur</th><th>Série</th><th class="n">Durée</th><th class="n">Tours</th><th class="n">Distance</th><th class="n">V moy</th><th class="n">Écart</th><th>Projet</th></tr></thead><tbody id="bilTb"></tbody></table></div>
+  </div>
+  <div class="row">
+   <button class="btn" id="bExp">📤 Fichier pour le prof (.xlsx)</button>
+   <button class="btn r sm" id="bNew">🆕 Nouvelle séance</button>
+  </div>
+  <div class="msg" id="msgB"></div>
+ </div>
+ <p class="mut" style="text-align:center">Tout reste sur ce téléphone. Donne le fichier .xlsx à ton professeur : il l'importe dans Mes Apps EPS.</p>
+</section>
+</main>
+
+<nav>
+ <button data-t="tBin" class="act">👥 Binôme</button>
+ <button data-t="tRun">🏃 Course</button>
+ <button data-t="tBil">📊 Bilan</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="version.js"></script>
+<script src="eps-core.js"></script>
+<script src="eleve-core.js"></script>
+<script src="js/course.js"></script>
+<script src="js/eleve.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script src="nouveautes.js" defer></script>
+<script src="footer.js" data-pdc="eleve" defer></script>
+</body>
+</html>
