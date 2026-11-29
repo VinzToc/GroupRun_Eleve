@@ -30,8 +30,9 @@
    <label>Prénom<input data-f="prenom" type="text" autocomplete="given-name"></label>
    <label>Classe<input data-f="classe" type="text" autocomplete="off"></label>
    <label>Objectif vitesse (km/h)<input data-f="vitesse" type="number" step="0.5" min="0" inputmode="decimal" placeholder="—"></label>
-   <label>Objectif durée (min ou mm:ss)<input data-f="duree" type="text" inputmode="decimal" placeholder="—"></label>
+   <label>Objectif durée (min)<input data-f="duree" type="text" inputmode="decimal" placeholder="ex. 12,5"></label>
   </div>
+  <div class="hint">Durée en minutes : 12 ou 12,5 (= 12 min 30 s), ou 12:30.</div>
   <div class="hint" data-calc></div>
  </div>
  <div class="card" data-c="1">
@@ -41,8 +42,9 @@
    <label>Prénom<input data-f="prenom" type="text" autocomplete="off"></label>
    <label>Classe<input data-f="classe" type="text" autocomplete="off"></label>
    <label>Objectif vitesse (km/h)<input data-f="vitesse" type="number" step="0.5" min="0" inputmode="decimal" placeholder="—"></label>
-   <label>Objectif durée (min ou mm:ss)<input data-f="duree" type="text" inputmode="decimal" placeholder="—"></label>
+   <label>Objectif durée (min)<input data-f="duree" type="text" inputmode="decimal" placeholder="ex. 12,5"></label>
   </div>
+  <div class="hint">Durée en minutes : 12 ou 12,5 (= 12 min 30 s), ou 12:30.</div>
   <div class="hint" data-calc></div>
  </div>
  <div class="card">
@@ -55,7 +57,7 @@
   <div class="lbl" style="margin-top:12px">Format<div class="seg" id="segF"><button data-v="unique">1️⃣ Course unique</button><button data-v="series">🔁 Séries</button></div></div>
   <div class="fg" id="wSeries" style="margin-top:8px">
    <label>Nombre de séries<input id="pSeries" type="number" min="2" max="20" inputmode="numeric"></label>
-   <label>Récupération (min ou mm:ss)<input id="pRecup" type="text" inputmode="decimal" placeholder="2:00"></label>
+   <label>Récupération (min)<input id="pRecup" type="text" inputmode="decimal" placeholder="ex. 1,5"></label>
   </div>
  </div>
  <div class="row c" style="margin-bottom:16px"><button class="btn g big" id="bGo">🚦 C'est parti !</button></div>
