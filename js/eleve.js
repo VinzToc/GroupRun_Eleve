@@ -1,4 +1,4 @@
-/* GroupRun (élève) — un observateur suit son partenaire coureur, puis les rôles s'inversent.
+/* BinomRun (version élève de GroupRun) — un observateur suit son partenaire coureur, puis les rôles s'inversent.
    Enregistrement dans la base élève (EPSEleves) via eps-core + eleve-core, même feuille « grouprun » que la version prof. */
 (function(){
 const APP='grouprun',$=id=>document.getElementById(id),{esc,nf,fmt,durTxt,parseDur,lapTxt,mTxt,toast}=RP,K='grouprun_eleve';
@@ -85,7 +85,7 @@ function drawBil(){const P=Pc(),rows=[];S.runs.forEach((r,i)=>r&&r.S.forEach((s,
 $('bExp').onclick=async()=>{try{for(let i=0;i<2;i++)if(S.runs[i]&&S.runs[i].S.some(s=>s.fin))await enregistrer(i);const ids=S.ids.filter(Boolean);
   if(!ids.length)throw new Error('Indique le nom et le prénom des coureurs (onglet Binôme).');
   const nm=S.C.map(c=>(c.nom||'').replace(/[^\w-]+/g,'_')).filter(Boolean).join('_');
-  EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP],sansEleves:true}),`GroupRun_${nm}_${S.date||RP.today()}.xlsx`);toast('📤 Fichier prêt à donner au prof')}catch(e){toast('❌ '+(e.message||e),1)}};
+  EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP],sansEleves:true}),`BinomRun_${nm}_${S.date||RP.today()}.xlsx`);toast('📤 Fichier prêt à donner au prof')}catch(e){toast('❌ '+(e.message||e),1)}};
 /* QR code : toutes les séries terminées du binôme (un QR par coureur si c'est trop long) */
 function paquets(){const P=Pc(),C=[];S.runs.forEach((r,i)=>{if(!r)return;const L=[];r.S.forEach((s,k)=>{if(s.fin)L.push([k,Math.round(s.t/100)/10,s.laps,s.plots])});
   const c=S.C[i];if(L.length&&c.nom&&c.prenom)C.push([c.nom,c.prenom,c.classe||'',nomC(S.C[1-i]),c.duree||0,c.vitesse||0,L])});
