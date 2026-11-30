@@ -1,6 +1,6 @@
 {
- "name": "BinomRun",
- "short_name": "BinomRun",
+ "name": "GroupRun Élève",
+ "short_name": "GroupRun Élève",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -9,13 +9,13 @@
  "lang": "fr",
  "icons": [
   {
-   "src": "icons/icon-192-BinomRun.png",
+   "src": "icons/icon-192-GroupRun-Eleve.png",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icons/icon-512-BinomRun.png",
+   "src": "icons/icon-512-GroupRun-Eleve.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"

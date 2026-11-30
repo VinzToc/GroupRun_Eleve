@@ -1,11 +1,12 @@
-/* BinomRun (version élève de GroupRun) — un observateur suit son partenaire coureur, puis les rôles s'inversent.
+/* GroupRun Élève — un observateur suit son partenaire coureur, puis les rôles s'inversent.
    Enregistrement dans la base élève (EPSEleves) via eps-core + eleve-core, même feuille « grouprun » que la version prof. */
 (function(){
 const APP='grouprun',$=id=>document.getElementById(id),{esc,nf,fmt,durTxt,parseDur,lapTxt,mTxt,toast}=RP,K='grouprun_eleve';
 const vide=()=>({nom:'',prenom:'',classe:'',vitesse:0,duree:0});
-let S=RP.ls.get(K,null)||{P:{nom:'Binôme',piste:200,plot:20,tol:5,format:'unique',series:3,recup:120},C:[vide(),vide()],role:0,runs:[null,null],ids:['',''],date:'',heure:''};
+const PDEF=()=>({nom:'Binôme',piste:200,plot:20,tol:5,format:'unique',series:3,recup:120});
+let S=RP.ls.get(K,null)||{P:PDEF(),C:[vide(),vide()],role:0,runs:[null,null],ids:['',''],date:'',heure:''},efface=false;
 let X=null,annCode='';
-const save=()=>RP.ls.set(K,S);
+const save=()=>{if(!efface)RP.ls.set(K,S)};
 const Pc=()=>({nom:S.P.nom,piste:S.P.piste,plot:S.P.plot,tol:S.P.tol,series:S.P.format==='series'?Math.max(2,S.P.series|0):1,recup:S.P.recup,depart:'separe',arret:'individuel'});
 const nomC=c=>((c.prenom||'')+' '+(c.nom||'').toUpperCase()).trim()||'?';
 const COUL=['#2f9bff','#ff8a1f'];
@@ -85,7 +86,7 @@ function drawBil(){const P=Pc(),rows=[];S.runs.forEach((r,i)=>r&&r.S.forEach((s,
 $('bExp').onclick=async()=>{try{for(let i=0;i<2;i++)if(S.runs[i]&&S.runs[i].S.some(s=>s.fin))await enregistrer(i);const ids=S.ids.filter(Boolean);
   if(!ids.length)throw new Error('Indique le nom et le prénom des coureurs (onglet Binôme).');
   const nm=S.C.map(c=>(c.nom||'').replace(/[^\w-]+/g,'_')).filter(Boolean).join('_');
-  EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP],sansEleves:true}),`BinomRun_${nm}_${S.date||RP.today()}.xlsx`);toast('📤 Fichier prêt à donner au prof')}catch(e){toast('❌ '+(e.message||e),1)}};
+  EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP],sansEleves:true}),`GroupRun_Eleve_${nm}_${S.date||RP.today()}.xlsx`);toast('📤 Fichier prêt à donner au prof')}catch(e){toast('❌ '+(e.message||e),1)}};
 /* QR code : toutes les séries terminées du binôme (un QR par coureur si c'est trop long) */
 function paquets(){const P=Pc(),C=[];S.runs.forEach((r,i)=>{if(!r)return;const L=[];r.S.forEach((s,k)=>{if(s.fin)L.push([k,Math.round(s.t/100)/10,s.laps,s.plots])});
   const c=S.C[i];if(L.length&&c.nom&&c.prenom)C.push([c.nom,c.prenom,c.classe||'',nomC(S.C[1-i]),c.duree||0,c.vitesse||0,L])});
@@ -104,4 +105,11 @@ async function moi(){try{ELEVE.bandeau($('moi'));const e=await ELEVE.courant();i
 document.addEventListener('eleve-change',moi);
 RP.tabs();drawBin();build();moi();
 window.addEventListener('beforeunload',save);
+/* ───────── effacements ───────── */
+$('bRaz').onclick=()=>{if(!confirm('Effacer le formulaire ? (noms, objectifs et réglages de la piste)'))return;S.C=[vide(),vide()];S.P=PDEF();save();drawBin();moi();scrollTo(0,0);toast('🧹 Formulaire effacé')};
+$('bWipe').onclick=async()=>{if(!confirm('Effacer toutes les données de GroupRun Élève sur ce téléphone ? (binôme, réglages, courses)'))return;
+ const aussi=confirm('Supprimer AUSSI les résultats déjà enregistrés sur ce téléphone ?\n\nOK = les supprimer aussi\nAnnuler = les garder');
+ efface=true;RP.eveil(false);try{localStorage.removeItem(K)}catch(e){}
+ if(aussi){try{await EPS.delExtTous([APP])}catch(e){}}
+ toast('🗑 Données effacées');setTimeout(()=>location.reload(),1200)};
 })();

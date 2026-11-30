@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1428">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BinomRun">
-<title>BinomRun</title>
+<meta name="apple-mobile-web-app-title" content="GroupRun Élève">
+<title>GroupRun Élève</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192-BinomRun.png">
+<link rel="icon" href="icons/icon-192-GroupRun-Eleve.png">
 <link rel="apple-touch-icon" href="icons/icon-maskable-192.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header>
- <img src="icons/logo-BinomRun.png" alt="Logo BinomRun">
- <div class="tt"><h1>Binom<span>Run</span></h1><p>Observe ton partenaire, puis échangez les rôles</p></div>
+ <img src="icons/logo-GroupRun-Eleve.png" alt="Logo GroupRun Élève">
+ <div class="tt"><h1>Group<span>Run</span><small style="background:#0a4fd0">ÉLÈVE</small></h1><p>Observe ton partenaire, puis échangez les rôles</p></div>
  <a class="home" href="https://vinztoc.github.io/Applis_EPS_Eleves/" title="Retour au portail Applis EPS Élèves">🏠 Applis</a>
 </header>
 <main>
@@ -64,7 +64,7 @@
    <label>Récupération (min)<input id="pRecup" type="text" inputmode="decimal" placeholder="ex. 1,5"></label>
   </div>
  </div>
- <div class="row c" style="margin-bottom:16px"><button class="btn g big" id="bGo">🚦 C'est parti !</button></div>
+ <div class="row c" style="margin-bottom:16px"><button class="btn r" id="bRaz">🧹 Effacer le formulaire</button><button class="btn g big" id="bGo">🚦 C'est parti !</button></div>
 </section>
 
 <!-- ═══════ COURSE ═══════ -->
@@ -104,6 +104,11 @@
    <button class="btn r sm" id="bNew">🆕 Nouvelle séance</button>
   </div>
   <div class="msg" id="msgB"></div>
+ </div>
+ <div class="card">
+  <h2>🗑 Effacer les données</h2>
+  <div class="hint" style="margin:0 0 10px">Efface sur ce téléphone le binôme, les réglages et les courses. Tu pourras choisir de supprimer aussi les résultats déjà enregistrés. Ton identité dans Applis EPS Élèves n'est pas touchée.</div>
+  <button class="btn d" id="bWipe">🗑 Effacer les données de l'application</button>
  </div>
  <p class="mut" style="text-align:center">Tout reste sur ce téléphone. Montre le QR code à ton professeur (il le scanne avec GroupRun Prof) ou donne-lui le fichier .xlsx.</p>
 </section>
