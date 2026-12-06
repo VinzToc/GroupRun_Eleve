@@ -1,57 +1,64 @@
 [
- {
-  "v": "0.4.3",
-  "date": "2026-12-01",
-  "items": [
-   "Nouveau logo GroupRun Élève."
-  ]
- },
- {
-  "v": "0.4.1",
-  "date": "2026-11-30",
-  "items": [
-   "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
-  ]
- },
- {
-  "v": "0.4.0",
-  "date": "2026-11-30",
-  "items": [
-   "L'application s'appelle désormais GroupRun Élève (logo avec la mention ÉLÈVE bien visible).",
-   "Bouton « 🧹 Effacer le formulaire » dans l'onglet Binôme.",
-   "Bouton « 🗑 Effacer les données de l'application » dans l'onglet Bilan."
-  ]
- },
- {
-  "v": "0.3.1",
-  "date": "2026-11-30",
-  "items": [
-   "L'application s'appelle maintenant BinomRun (nouveau logo).",
-   "Vitesse visée et durée visée alignées sur la même ligne."
-  ]
- },
- {
-  "v": "0.3.0",
-  "date": "2026-11-30",
-  "items": [
-   "QR code pour le professeur (onglet Bilan, ou à la fin des deux courses) : il contient les résultats des deux coureurs du binôme."
-  ]
- },
- {
-  "v": "0.2.0",
-  "date": "2026-11-30",
-  "items": [
-   "Saisie des durées en minutes avec virgule (12,5 = 12 min 30 s), adaptée au clavier chiffré.",
-   "Pendant le premier tour, la tuile affiche le tour cible et le temps du tour en cours."
-  ]
- },
- {
-  "v": "0.1.0",
-  "date": "2026-11-29",
-  "items": [
-   "Première ébauche de GroupRun : l'observateur chronomètre son partenaire et compte les tours et les plots.",
-   "Annonces en direct (bon rythme, accélère, ralentis) et position attendue sur la piste.",
-   "Inversion des rôles dans le binôme et fichier .xlsx à remettre au professeur."
-  ]
- }
+  {
+    "v": "0.4.4",
+    "date": "2026-12-06",
+    "items": [
+      "Nouveau bandeau en haut de l'écran : « Retour vers MesAppsEPS Élève »."
+    ]
+  },
+  {
+    "v": "0.4.3",
+    "date": "2026-12-01",
+    "items": [
+      "Nouveau logo GroupRun Élève."
+    ]
+  },
+  {
+    "v": "0.4.1",
+    "date": "2026-11-30",
+    "items": [
+      "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours."
+    ]
+  },
+  {
+    "v": "0.4.0",
+    "date": "2026-11-30",
+    "items": [
+      "L'application s'appelle désormais GroupRun Élève (logo avec la mention ÉLÈVE bien visible).",
+      "Bouton « 🧹 Effacer le formulaire » dans l'onglet Binôme.",
+      "Bouton « 🗑 Effacer les données de l'application » dans l'onglet Bilan."
+    ]
+  },
+  {
+    "v": "0.3.1",
+    "date": "2026-11-30",
+    "items": [
+      "L'application s'appelle maintenant BinomRun (nouveau logo).",
+      "Vitesse visée et durée visée alignées sur la même ligne."
+    ]
+  },
+  {
+    "v": "0.3.0",
+    "date": "2026-11-30",
+    "items": [
+      "QR code pour le professeur (onglet Bilan, ou à la fin des deux courses) : il contient les résultats des deux coureurs du binôme."
+    ]
+  },
+  {
+    "v": "0.2.0",
+    "date": "2026-11-30",
+    "items": [
+      "Saisie des durées en minutes avec virgule (12,5 = 12 min 30 s), adaptée au clavier chiffré.",
+      "Pendant le premier tour, la tuile affiche le tour cible et le temps du tour en cours."
+    ]
+  },
+  {
+    "v": "0.1.0",
+    "date": "2026-11-29",
+    "items": [
+      "Première ébauche de GroupRun : l'observateur chronomètre son partenaire et compte les tours et les plots.",
+      "Annonces en direct (bon rythme, accélère, ralentis) et position attendue sur la piste.",
+      "Inversion des rôles dans le binôme et fichier .xlsx à remettre au professeur."
+    ]
+  }
 ]

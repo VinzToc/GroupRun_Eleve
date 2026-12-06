@@ -1,5 +1,5 @@
 importScripts('version.js');
-const V='grouprun-eleve-v'+APP_VERSION,F=['./', 'index.html', 'version.js', 'manifest.webmanifest', 'css/style.css', 'js/course.js', 'lib/qrcode-generator-1.4.4.js', 'js/eleve.js', 'eps-core.js', 'eleve-core.js', 'footer.js', 'nouveautes.js', 'nouveautes.json', 'icons/icon-192-GroupRun-Eleve.png', 'icons/icon-512-GroupRun-Eleve.png', 'icons/logo-GroupRun-Eleve.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png'];
+const V='grouprun-eleve-v'+APP_VERSION,F=['./', 'index.html', 'version.js', 'manifest.webmanifest', 'css/style.css', 'js/course.js', 'lib/qrcode-generator-1.4.4.js', 'js/eleve.js', 'eps-core.js', 'eleve-core.js', 'footer.js','portail-barre.js', 'nouveautes.js', 'nouveautes.json', 'icons/icon-192-GroupRun-Eleve.png', 'icons/icon-512-GroupRun-Eleve.png', 'icons/logo-GroupRun-Eleve.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png'];
 const T=2500; // si le réseau ne répond pas en 2,5 s (wifi sans Internet, borne coupée…), on sert tout de suite la copie hors ligne
 const net=r=>new Promise((ok,ko)=>{const t=setTimeout(()=>ko(new Error('timeout')),T);fetch(r,{cache:'no-cache'}).then(x=>{clearTimeout(t);ok(x)},e=>{clearTimeout(t);ko(e)})});
 // Installation : chaque fichier est chargé séparément ; un fichier manquant ne bloque pas l'installation (donc le mode hors ligne).
