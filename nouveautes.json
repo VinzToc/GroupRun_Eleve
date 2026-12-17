@@ -1,9 +1,16 @@
 [
   {
-    "v": "0.4.7",
+    "v": "0.4.8",
     "date": "2026-12-09",
     "items": [
       "Sauvegarde automatique : si un dossier de sauvegarde est choisi dans MesAppsEPS Élève (ordinateur, Chrome ou Edge), l'appli y enregistre maintenant elle-même la sauvegarde complète dès que tes données changent. Un petit bandeau « Reprendre » s'affiche si le navigateur demande de réautoriser le dossier."
+    ]
+  },
+  {
+    "v": "0.4.7",
+    "date": "2026-12-17",
+    "items": [
+      "À la première ouverture, tu choisis ta classe dans la liste de ton professeur (reçue par son lien ou son QR code) au lieu de la taper. Bouton « Recevoir les classes de mon prof (QR) » si besoin."
     ]
   },
   {
